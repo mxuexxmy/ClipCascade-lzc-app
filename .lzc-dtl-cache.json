@@ -1,0 +1,35 @@
+{
+  "name": "ClipCascade",
+  "package": "xyz.mxue.clipcascade",
+  "description": "ClipCascade是一款轻量级开源实用程序，可自动在多个设备之间同步剪贴板，无需手动输入。它通过强大的端到端加密确保无缝共享，在工作站之间提供安全可靠的剪贴板体验。",
+  "homepage": "https://github.com/Sathvik-Rao/ClipCascade",
+  "author": "Sathvik-Rao",
+  "app_features": [
+    "public_path"
+  ],
+  "subdomain": "clipcascade",
+  "version": "0.0.1",
+  "public_paths": [
+    "/"
+  ],
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "clipcascade_8080_8080": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_sathvikrao_clipcascade_latest": {
+    "originalImage": "sathvikrao/clipcascade:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/sathvikrao/clipcascade:99dde14efefdc472",
+    "timestamp": "2025-03-20T14:10:40.360Z"
+  },
+  "clipcascade_volume_/database_action": "emptyDir",
+  "clipcascade_volume_/database_location": "app_data"
+}

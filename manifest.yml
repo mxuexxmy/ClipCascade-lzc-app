@@ -1,0 +1,26 @@
+lzc-sdk-version: "0.1"
+name: ClipCascade
+package: xyz.mxue.clipcascade
+version: 0.0.1
+description: ClipCascade是一款轻量级开源实用程序，可自动在多个设备之间同步剪贴板，无需手动输入。它通过强大的端到端加密确保无缝共享，在工作站之间提供安全可靠的剪贴板体验。
+homepage: https://github.com/Sathvik-Rao/ClipCascade
+author: Sathvik-Rao
+application:
+  subdomain: clipcascade
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  public_path:
+    - /
+  routes:
+    - /=http://clipcascade.xyz.mxue.clipcascade.lzcapp:8080/
+services:
+  clipcascade:
+    image: registry.lazycat.cloud/mxuexxmy/sathvikrao/clipcascade:99dde14efefdc472
+    environment:
+      - CC_MAX_MESSAGE_SIZE_IN_MiB=10
+      - CC_P2P_ENABLED=false
+    binds:
+      - /lzcapp/var/database:/database

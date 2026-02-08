@@ -1,0 +1,11 @@
+services:
+  clipcascade:
+    image: sathvikrao/clipcascade:latest
+    ports:
+      - "8080:8080"
+    restart: always
+    volumes:
+      - ./cc_users:/database
+    environment:
+      - CC_MAX_MESSAGE_SIZE_IN_MiB=10
+      - CC_P2P_ENABLED=false
